@@ -189,7 +189,7 @@ Check constraints validate data values, including:
 
 ### DEFAULT Constraints
 Default values are used for selected fields, including dates and record statuses.
-## 8. Database Implementation
+## 9. Database Implementation
 
 The database is implemented using Oracle SQL and PL/SQL.
 
@@ -201,7 +201,7 @@ The main SQL script includes:
 - Triggers and views.
 - SQL queries for testing.
 
-## 9. How to Run the Project
+## 10. How to Run the Project
 
 1. Open Oracle Live SQL.
 2. Sign in to your Oracle account.
@@ -210,13 +210,13 @@ The main SQL script includes:
 5. Execute the script.
 6. Run the provided queries to test the database.
 
-## 10. Project Purpose
+## 11. Project Purpose
 
 This project was developed for academic purposes as part of a Database Concepts and Design course.
 
 It demonstrates practical knowledge of relational database design, SQL, and PL/SQL programming.
 
-## 11. Conclusion
+## 12. Conclusion
 
 The University Library Management System provides a structured database solution for managing university library operations. It demonstrates how database concepts and programming techniques can be applied to build an organized and reliable information system.
 
