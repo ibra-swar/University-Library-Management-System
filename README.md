@@ -160,8 +160,7 @@ SELECT getBranchDetails(1) AS branchDetails FROM dual;
 ```
 ## 7. Use Case overview 
 
-The Use Case Diagram describes the main operations supported by the University Library Management System.
-
+This section outlines the main operations supported by the University Library Management System.
 ### Main Actors
 
 - **Library Staff:** Manages books, book copies, members, loans, reservations, fines, and payments.
