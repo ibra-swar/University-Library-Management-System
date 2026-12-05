@@ -40,7 +40,7 @@ The project follows a structured database development approach, covering databas
 - Stored Procedures and Functions
 - Database Views for organized data retrieval
 - Sample data for testing database operations
- ## 3. Database Design
+## 3. Database Design
 
 The ULMS database is designed using a relational database model consisting of 12 main tables.
 
@@ -93,7 +93,8 @@ The database uses Primary Keys and Foreign Keys to establish relationships betwe
 - Primary Keys uniquely identify each record.
 - Foreign Keys connect related tables.
 - Referential integrity prevents invalid references between records.
-- Database constraints help maintain data consistency.## 5. Normalization Process
+- Database constraints help maintain data consistency.
+- ## 5. Normalization Process
 
 Database normalization is used to organize relational tables, reduce unnecessary data redundancy, and maintain data integrity.
 
