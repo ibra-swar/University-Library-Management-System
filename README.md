@@ -64,6 +64,7 @@ The ULMS database is designed using a relational database model consisting of 12
 ### Entity Relationship Diagram (ERD)
 
 The ERD illustrates the database entities, attributes, primary keys, foreign keys, and relationships between the 12 tables.
+![University Library Management System ER Diagram](ULMS_ER.jpeg)
 ## 4. Relationships & Cardinality
 
 The database uses Primary Keys and Foreign Keys to establish relationships between its tables and maintain referential integrity.
@@ -92,35 +93,56 @@ The database uses Primary Keys and Foreign Keys to establish relationships betwe
 - Primary Keys uniquely identify each record.
 - Foreign Keys connect related tables.
 - Referential integrity prevents invalid references between records.
-- Database constraints help maintain data consistency.
-## 5. Normalization Process
+- Database constraints help maintain data consistency.## 5. Normalization Process
 
-Database normalization is an important part of relational database design. It helps reduce data redundancy and improve data consistency.
+Database normalization is used to organize relational tables, reduce unnecessary data redundancy, and maintain data integrity.
 
-The ULMS database is designed with normalization principles in mind.
+The ULMS database applies normalization principles through the separation of major entities into independent tables connected by primary and foreign keys.
 
-### Normalization Stages
+### First Normal Form (1NF)
 
-**First Normal Form (1NF)**
-- Each table has a Primary Key.
+The database tables follow First Normal Form principles:
+
+- Each table has a primary key to uniquely identify records.
 - Each column stores a single value.
-- Repeating groups are avoided.
+- Repeating groups and multivalued columns are avoided.
+- Each record represents one entity or transaction.
 
-**Second Normal Form (2NF)**
+**Example:**
+The AUTHORS table stores author information separately, while the BOOKS table references authors through authorID.
+
+### Second Normal Form (2NF)
+
+The database follows Second Normal Form principles:
+
 - Tables satisfy First Normal Form.
+- Every table uses a single-column primary key.
 - Non-key attributes depend on the whole primary key.
+- Partial dependencies are avoided.
 
-**Third Normal Form (3NF)**
-- Tables aim to eliminate transitive dependencies.
-- Non-key attributes depend only on the primary key.
+**Example:**
+The LOANS table uses loanID as its primary key, and its attributes describe the specific loan transaction.
 
-### Normalization Objectives
+### Third Normal Form (3NF)
 
-- Reduce data redundancy.
-- Improve data integrity.
-- Organize database relationships.
-- Simplify data maintenance.
-## 6. Sample SQL Queries
+The database design applies Third Normal Form principles by separating independent entities into dedicated tables.
+
+**Examples:**
+
+- AUTHORS stores author details separately from BOOKS.
+- CATEGORIES stores category details separately from BOOKS.
+- BRANCHES stores branch information separately from BOOK_COPIES.
+- DEPARTMENTS stores department information separately from MEMBERS.
+
+Foreign keys connect these tables without unnecessarily duplicating the descriptive information of related entities.
+
+### Normalization Benefits
+
+- Reduces unnecessary data duplication.
+- Improves data consistency.
+- Supports referential integrity.
+- Simplifies database maintenance.
+- Makes the database easier to extend.
 
 The following SQL queries demonstrate how the database retrieves and manages library information through predefined database views, procedures, and functions.
 
@@ -170,12 +192,6 @@ University-Library-Management-System/
 │
 ├── database/
 │   └── ULMS_Database.sql
-│
-├── diagrams/
-│   └── README.md
-│
-├── docs/
-│   └── README.md
 │
 ├── ULMS_ER.jpeg
 ├── PROJECT_DOCUMENTATION.md
