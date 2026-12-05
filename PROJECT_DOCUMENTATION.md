@@ -42,6 +42,28 @@ The database consists of 12 main tables:
 | LOANS | Records borrowing and return transactions. |
 | FINES | Stores overdue fines. |
 | PAYMENTS | Records fine payments. |
+### Database Relationships
+
+The database uses Primary Keys (PK) and Foreign Keys (FK) to establish relationships between the 12 tables.
+
+| Parent Table | Child Table | Relationship |
+|---|---|---|
+| AUTHORS | BOOKS | One-to-Many (1:N) |
+| CATEGORIES | BOOKS | One-to-Many (1:N) |
+| BOOKS | BOOK_COPIES | One-to-Many (1:N) |
+| BRANCHES | BOOK_COPIES | One-to-Many (1:N) |
+| BRANCHES | STAFF | One-to-Many (1:N) |
+| DEPARTMENTS | MEMBERS | One-to-Many (1:N) |
+| MEMBERS | RESERVATIONS | One-to-Many (1:N) |
+| BOOKS | RESERVATIONS | One-to-Many (1:N) |
+| BOOK_COPIES | LOANS | One-to-Many (1:N) |
+| MEMBERS | LOANS | One-to-Many (1:N) |
+| STAFF | LOANS | One-to-Many (1:N) |
+| LOANS | FINES | One-to-Many (1:N) |
+| FINES | PAYMENTS | One-to-Many (1:N) |
+| STAFF | PAYMENTS | One-to-Many (1:N) |
+
+These relationships help maintain referential integrity and organize the data across the library system.
 
 ## 5. Main System Features
 
@@ -55,8 +77,9 @@ The database consists of 12 main tables:
 - Manage library membership records.
 
 ### Staff Management
-- Maintain staff information.
-- Associate staff members with departments and branches.
+- Store and maintain staff information.
+- Assign staff members to library branches.
+- Manage staff roles and contact information.
 
 ### Reservation Management
 - Record book reservations.
@@ -84,13 +107,88 @@ The project uses Oracle SQL and PL/SQL features, including:
 - Views.
 - Cursor-based operations.
 - SQL Queries.
+### Stored Procedures
 
+The database includes 12 insertion procedures, one for each main table:
+
+- authorsInsert
+- categoriesInsert
+- booksInsert
+- branchesInsert
+- bookCopiesInsert
+- departmentsInsert
+- staffInsert
+- membersInsert
+- reservationsInsert
+- loansInsert
+- finesInsert
+- paymentsInsert
+
+Additional procedure:
+
+- displayActiveMembers: Uses a cursor to display active library members.
+
+### Database Function
+
+- getBranchDetails: Returns branch information based on the provided branch ID.
+
+### Database Views
+
+The project includes four views:
+
+| View Name | Purpose |
+|---|---|
+| booksCatalogView | Displays book details, authors, and categories. |
+| bookCopiesBranchView | Displays book copies and their library branches. |
+| memberLoansView | Displays member borrowing transactions. |
+| finesPaymentsAuditView | Displays fines and related payment information. |
+
+### Database Trigger
+
+- trg_updateCopyStatusOnLoan: Automatically updates the physical book copy status when a loan is inserted or updated.
 ## 7. Entity Relationship Diagram (ERD)
 
-The Entity Relationship Diagram (ERD) illustrates the database entities, their attributes, and the relationships between them.
+The Entity Relationship Diagram (ERD) represents the conceptual database structure of the University Library Management System.
 
-The ERD will be included in the project repository as a separate file.
+It illustrates:
+- The 12 database entities.
+- Entity attributes.
+- Primary Keys (PK).
+- Foreign Keys (FK).
+- Relationships and cardinality between entities.
 
+The ERD is available in the repository as `ULMS_ER.jpeg`.
+
+![University Library Management System ER Diagram](ULMS_ER.jpeg)
+## 8. Database Constraints
+
+The ULMS database uses different integrity constraints to maintain data accuracy and consistency.
+
+### Primary Key Constraints
+Each table has a Primary Key that uniquely identifies every record.
+
+### Foreign Key Constraints
+Foreign Keys establish relationships between related tables and prevent invalid references.
+
+### NOT NULL Constraints
+Required attributes are defined using NOT NULL to prevent missing values.
+
+### UNIQUE Constraints
+Unique constraints prevent duplicate values in important fields such as ISBN, email, barcode, and receipt number.
+
+### CHECK Constraints
+Check constraints validate data values, including:
+
+- Book copy status.
+- Loan status.
+- Reservation status.
+- Member type and status.
+- Fine status.
+- Payment method.
+- Positive fine and payment amounts.
+
+### DEFAULT Constraints
+Default values are used for selected fields, including dates and record statuses.
 ## 8. Database Implementation
 
 The database is implemented using Oracle SQL and PL/SQL.
