@@ -158,7 +158,7 @@ SELECT * FROM finesPaymentsAuditView;
 EXEC displayActiveMembers;
 SELECT getBranchDetails(1) AS branchDetails FROM dual;
 ```
-## 7. Use Case overview 
+## 7. Use Case Overview 
 
 This section outlines the main operations supported by the University Library Management System.
 ### Main Actors
