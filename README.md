@@ -1,5 +1,4 @@
-# University-Library-Management-System
-A University Library Management System using Oracle SQL and PL/SQL.
+
 # University Library Management System (ULMS)
 
 A University Library Management System developed using Oracle SQL and PL/SQL.
