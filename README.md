@@ -22,7 +22,7 @@ The project follows a structured database development approach, covering databas
 5. Database Normalization
 6. Physical Database Implementation
 7. SQL Queries and Database Programming
-8.  ## 2. Key Features
+## 2. Key Features
 
 - Book and author management
 - Book category management
