@@ -144,6 +144,8 @@ Foreign keys connect these tables without unnecessarily duplicating the descript
 - Simplifies database maintenance.
 - Makes the database easier to extend.
 
+## 6. SQL Queries and Database Operations
+
 The following SQL queries demonstrate how the database retrieves and manages library information through predefined database views, procedures, and functions.
 
 ### 1. Books Catalog
