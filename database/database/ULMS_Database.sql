@@ -1,6 +1,3 @@
--- University Library Management System (ULMS)
--- Oracle Database / Oracle Live SQL
--- Run this script once in a new schema.
 
 SET SERVEROUTPUT ON;
 
