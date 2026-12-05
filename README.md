@@ -22,7 +22,7 @@ The project follows a structured database development approach, covering databas
 5. Database Normalization
 6. Physical Database Implementation
 7. SQL Queries and Database Programming
-   ## 2. Key Features
+8.  ## 2. Key Features
 
 - Book and author management
 - Book category management
@@ -40,7 +40,7 @@ The project follows a structured database development approach, covering databas
 - Stored Procedures and Functions
 - Database Views for organized data retrieval
 - Sample data for testing database operations
-  ## 3. Database Design
+ ## 3. Database Design
 
 The ULMS database is designed using a relational database model consisting of 12 main tables.
 
@@ -93,7 +93,7 @@ The database uses Primary Keys and Foreign Keys to establish relationships betwe
 - Foreign Keys connect related tables.
 - Referential integrity prevents invalid references between records.
 - Database constraints help maintain data consistency.
-  ## 5. Normalization Process
+## 5. Normalization Process
 
 Database normalization is an important part of relational database design. It helps reduce data redundancy and improve data consistency.
 
@@ -120,7 +120,7 @@ The ULMS database is designed with normalization principles in mind.
 - Improve data integrity.
 - Organize database relationships.
 - Simplify data maintenance.
-  ## 6. Sample SQL Queries
+## 6. Sample SQL Queries
 
 The following SQL queries demonstrate how the database retrieves and manages library information through predefined database views, procedures, and functions.
 
@@ -133,6 +133,7 @@ SELECT * FROM memberLoansView;
 SELECT * FROM finesPaymentsAuditView;
 EXEC displayActiveMembers;
 SELECT getBranchDetails(1) AS branchDetails FROM dual;
+```
 ## 7. Use Case Diagram
 
 The Use Case Diagram describes the main operations supported by the University Library Management System.
@@ -162,7 +163,7 @@ The Use Case Diagram describes the main operations supported by the University L
 | PL/SQL | Stored Procedures, Functions, and Triggers |
 | Oracle Live SQL | Database development and execution environment |
 | GitHub | Project version control and documentation |
-```
+
 ## 9. Repository Structure
 ```text
 University-Library-Management-System/
